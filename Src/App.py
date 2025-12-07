@@ -32,7 +32,7 @@ def recomend(movie):
     return recomended_movies, recomended_movies_poster
 
 
-st.title("Movie Recomender System")
+st.title("Movie Recomendation System")
 selected_movie = st.selectbox(" ", movies_recv['title'].values)
 
 
