@@ -2,15 +2,25 @@ import streamlit as st
 import pickle
 import pandas as pd
 import requests
+from pathlib import Path
 
 
 
+# helper function for streamlit deployment
 
-movies_dict = pickle.load(open('movies_dict.pkl','rb'))
+
+def _return_alternate_path(Path1, Path2):
+    path1 = Path(Path1)
+    if path1.exists():
+        return Path1
+    else:
+        return Path2
+    
+movies_dict = pickle.load(open(_return_alternate_path('movies_dict.pkl','src/movies_dict.pkl'),'rb'))
 movies_recv = pd.DataFrame(movies_dict)
 
 
-similarity = pickle.load(open('similarity.pkl','rb'))
+similarity = pickle.load(open(_return_alternate_path('similarity.pkl', 'src/similarity.pkl'),'rb'))
 
 # comment
 def fetch_poster(movie_id):
