@@ -5,11 +5,14 @@ import requests
 
 
 
+
 movies_dict = pickle.load(open('movies_dict.pkl','rb'))
 movies_recv = pd.DataFrame(movies_dict)
 
+
 similarity = pickle.load(open('similarity.pkl','rb'))
 
+# comment
 def fetch_poster(movie_id):
     url = "https://api.themoviedb.org/3/movie/{}?api_key=db209508643c0755bc9e51b2e4803945&language=en-US".format(movie_id)
     data = requests.get(url)
