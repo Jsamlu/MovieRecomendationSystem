@@ -16,11 +16,11 @@ def _return_alternate_path(Path1, Path2):
     else:
         return Path2
     
-movies_dict = pickle.load(open(_return_alternate_path('movies_dict.pkl','src/movies_dict.pkl'),'rb'))
+movies_dict = pickle.load(open(_return_alternate_path('movies_dict.pkl','Src/movies_dict.pkl'),'rb'))
 movies_recv = pd.DataFrame(movies_dict)
 
 
-similarity = pickle.load(open(_return_alternate_path('similarity.pkl', 'src/similarity.pkl'),'rb'))
+similarity = pickle.load(open(_return_alternate_path('similarity.pkl', 'Src/similarity.pkl'),'rb'))
 
 # comment
 def fetch_poster(movie_id):
